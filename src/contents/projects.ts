@@ -435,6 +435,96 @@ export const projects: Project[] = [
     category: "Frontend",
   },
   {
+    title: "Sponzy - Creator Subscription Platform",
+    slug: "sponzy",
+    description:
+      "A creator subscription platform with a paywalled feed, subscription tiers, pay-per-view posts, direct messaging, reels, a digital storefront, and live broadcasts, backed by a real-time Node.js API.",
+    overview: [
+      "Sponzy is a creator monetization platform where creators publish free, subscriber-only, and pay-per-view content while fans subscribe, tip, chat, and buy digital goods. It includes a 24-hour stories tray, vertical reels, and a live broadcast page with chat and reactions.",
+      "The frontend is a Next.js 14 App Router app with TypeScript and Tailwind CSS. It has dynamic creator profiles with Monthly, 3-Month, and Annual tiers, a discovery grid, locked media in direct messages, and a digital goods shop with instant downloads.",
+      "The backend is an Express + TypeScript REST and Socket.io API using Prisma on Supabase PostgreSQL. It handles JWT authentication with USER, CREATOR, and ADMIN roles, an internal wallet for tips and purchases, and admin tools for platform revenue and creator verification.",
+    ],
+    features: [
+      "Home feed with a 24h stories tray and public, subscriber-only, and PPV posts",
+      "Creator profiles with customizable Monthly, 3-Month, and Annual tiers",
+      "Explore and search grid for trending creators",
+      "Vertical reels feed with likes and swipe navigation",
+      "Real-time direct messaging with pay-to-view media and tipping",
+      "Digital goods storefront with instant file delivery",
+      "Live broadcasts with live chat and heart reactions",
+      "Role-based access (user, creator, admin) with admin analytics and verification queue",
+    ],
+    frontendTech: [
+      "Next.js 14 (App Router)",
+      "TypeScript",
+      "Tailwind CSS",
+      "Axios",
+      "Lucide Icons",
+      "Supabase client",
+    ],
+    backendTech: [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "Prisma ORM",
+      "Supabase (PostgreSQL)",
+      "Socket.io",
+      "JWT",
+      "Docker",
+    ],
+    buildSteps: [
+      {
+        title: "Design the data model",
+        description:
+          "Define users, posts, subscriptions, wallet transactions, messages, stories, reels, and products in Prisma, with a seed script that creates demo accounts and posts.",
+      },
+      {
+        title: "Build auth and role access",
+        description:
+          "Implement JWT authentication with Supabase session validation and middleware that enforces USER, CREATOR, and ADMIN permissions per route.",
+      },
+      {
+        title: "Implement monetization",
+        description:
+          "Add free, subscriber-only, and pay-per-view posts, subscription plans, an internal wallet, tipping, and an unlock endpoint that returns lock status in the feed.",
+      },
+      {
+        title: "Add real-time features",
+        description:
+          "Create a Socket.io server for one-to-one chat, live stream comments, and live reactions, connected to the frontend through a WebSocket URL.",
+      },
+      {
+        title: "Build the Next.js client",
+        description:
+          "Compose the feed, creator profiles, explore, reels, messages, shop, and live pages, with an AuthContext for session persistence and a responsive navbar, sidebar, and mobile nav.",
+      },
+      {
+        title: "Containerize and deploy",
+        description:
+          "Package the API with a multi-stage Dockerfile, connect it to Supabase through pooled and direct connection strings, and deploy the frontend to Vercel.",
+      },
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express.js",
+      "Prisma",
+      "PostgreSQL",
+      "Supabase",
+      "Socket.io",
+      "JWT",
+      "Docker",
+    ],
+    githubLink: "https://github.com/bashar35790/Sponzy",
+    demoLink: "https://sponzy-ten.vercel.app/",
+    clientLink: "https://github.com/bashar35790/Sponzy",
+    serverLink: "https://github.com/bashar35790/Sponzy-Server",
+    liveLink: "https://sponzy-ten.vercel.app/",
+    image: "/projects/sponzy.png",
+    category: "Full Stack",
+  },
+  {
     title: "HireFlow - Job & Recruitment Platform",
     slug: "hireflow",
     description:
@@ -621,6 +711,159 @@ export const projects: Project[] = [
     liveLink: "https://abulbashar-kanban-task-management.vercel.app/",
     image: "/projects/kanban-task-management.png",
     category: "Full Stack",
+  },
+  {
+    title: "Design Monks - Creative Agency Website Clone",
+    slug: "designmonks-clone",
+    description:
+      "A high-fidelity clone of a UI/UX design agency website: a dark, animated marketing site with 13 homepage sections, a filterable projects directory, and statically generated case studies.",
+    overview: [
+      "A high-fidelity clone of the Design Monks agency website, built as a dark, animated marketing experience with a custom design system and section-by-section animations, fully responsive from mobile to desktop.",
+      "The homepage is composed of 13 sections including a hero collage carousel, dual brand marquees, a case-study carousel, video testimonials, an AI process section, a services grid, a comparison table, a testimonials wall, an FAQ accordion, and a lead-gen form.",
+      "Built with the Next.js App Router, Tailwind CSS v4 theme tokens, and Framer Motion. Project cards and 20 case-study pages are fully data-driven and statically generated, and a simulated contact API validates consultation requests.",
+    ],
+    features: [
+      "13-section animated homepage with marquees and carousels",
+      "Floating bottom dock navigation with upward mega menu",
+      "Projects page with category filter and pagination",
+      "20 statically generated case-study pages from a data file",
+      "Embla-powered case-study and testimonial carousels",
+      "Consultation lead form with a validated contact API route",
+      "Cookie consent banner with persisted preferences",
+      "Custom design system with reduced-motion support",
+    ],
+    frontendTech: [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Framer Motion",
+      "Embla Carousel",
+      "lucide-react",
+      "canvas-confetti",
+    ],
+    buildSteps: [
+      {
+        title: "Set up the design system",
+        description:
+          "Create a Next.js project with Tailwind CSS v4 and define colors, radius scale, glass utilities, and marquee animations as @theme tokens, using Outfit, Red Hat Display, and Playfair Display fonts.",
+      },
+      {
+        title: "Build the global layout",
+        description:
+          "Create the floating bottom dock header with mega menu, the footer with a globe video and office locations, and a consent-based cookie banner.",
+      },
+      {
+        title: "Compose the homepage sections",
+        description:
+          "Build one component per section, from the hero and brand marquees to the comparison table and FAQ accordion, animated with Framer Motion.",
+      },
+      {
+        title: "Add data-driven projects",
+        description:
+          "Store projects, testimonials, FAQ, and careers in a data folder, then generate the listing grid and case-study pages statically with generateStaticParams.",
+      },
+      {
+        title: "Wire the lead form",
+        description:
+          "Add a POST /api/contact route that validates name and email and simulates lead processing, ready to connect to a real backend.",
+      },
+      {
+        title: "Optimize and deploy",
+        description:
+          "Configure allowlisted remote image hosts for next/image, add reduced-motion handling, and deploy to Vercel.",
+      },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Embla Carousel",
+    ],
+    githubLink: "https://github.com/bashar35790/designmonks-clone",
+    demoLink: "https://designmonks-clone.vercel.app/",
+    image: "/projects/designmonks-clone.png",
+    category: "Frontend",
+  },
+  {
+    title: "NexaChat - Real-Time Chat Application",
+    slug: "nexachat",
+    description:
+      "A real-time chat application for one-to-one and group conversations with optimistic messaging, user search, group administration, and a responsive dark Aurora interface.",
+    overview: [
+      "NexaChat is a production-minded chat app supporting one-to-one and group conversations, real-time messaging, optimistic sending with failure and retry handling, cursor-based message history, user search, and full group administration.",
+      "A core architectural decision is that every kind of state has a single owner: TanStack Query owns server state, Zustand manages the auth session and temporary UI state, and Socket.IO events write directly into the Query cache so REST, optimistic updates, and real-time events share one source of truth.",
+      "Built as a frontend take-home against a live REST + Socket.IO API, with a custom dark Aurora design system, a command palette, accessible dialogs, reduced-motion support, and responsive layouts from mobile to desktop.",
+    ],
+    features: [
+      "Real-time one-to-one and group messaging over Socket.IO",
+      "Optimistic sending with a failed state and retry",
+      "Smart auto-scroll and a New messages indicator",
+      "Cursor-based message pagination with day separators and sender grouping",
+      "Search users by name or phone number",
+      "Group admin tools: add or remove members, promote admins, rename, leave",
+      "Phone-number login with persistent sessions and auto logout on expiry",
+      "Cmd+K command palette and loading, empty, error, and reconnecting states",
+    ],
+    frontendTech: [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "TanStack Query v5",
+      "Zustand v5",
+      "Socket.IO Client",
+      "Framer Motion",
+      "Lucide React",
+    ],
+    buildSteps: [
+      {
+        title: "Set up the app and design system",
+        description:
+          "Scaffold a Next.js 16 project with strict TypeScript and Tailwind CSS v4, and build a custom dark Aurora design-token system.",
+      },
+      {
+        title: "Separate state ownership",
+        description:
+          "Give TanStack Query ownership of server state and Zustand the auth session and UI state, with an API client layer between the UI and the REST API.",
+      },
+      {
+        title: "Wire up real-time events",
+        description:
+          "Connect the Socket.IO client and update the TanStack Query cache from incoming events so conversations and messages stay consistent.",
+      },
+      {
+        title: "Build reliable messaging",
+        description:
+          "Implement optimistic sending with retry on failure, cursor-based history pagination, smart auto-scroll, and a new-messages indicator.",
+      },
+      {
+        title: "Add conversations and groups",
+        description:
+          "Build user search, one-to-one chat creation, and group tools with permission-aware member management and leave handling.",
+      },
+      {
+        title: "Polish and deploy",
+        description:
+          "Add the command palette, accessible dialogs, reduced-motion support, and responsive layouts, then deploy a landing page and the chat app to Vercel.",
+      },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zustand",
+      "Socket.IO",
+      "Framer Motion",
+    ],
+    githubLink: "https://github.com/bashar35790/NexaChat",
+    demoLink: "https://nexa-chat-delta.vercel.app/",
+    image: "/projects/nexachat.png",
+    category: "Frontend",
   },
   {
     title: "Tiles Gallery",
@@ -951,6 +1194,185 @@ export const projects: Project[] = [
     category: "Full Stack",
   },
   {
+    title: "Doomsday Ready - MCU Watch-Party Platform",
+    slug: "doomsday-ready",
+    description:
+      "A full-stack MCU watch-party planner featuring hand-written graph and dynamic programming algorithms for rewatch ordering and bundle optimization, backed by PostgreSQL Serializable transactions.",
+    overview: [
+      "Doomsday Ready helps Marvel fans prepare for Avengers: Doomsday. Users manage movies with prerequisite relationships, get the exact order in which to rewatch what they have missed, and plan group bookings at cinemas with different ticket bundle sizes.",
+      "Two core features are implemented as pure TypeScript with no external algorithm libraries. Prerequisites use a 3-color DFS for cycle detection and a post-order topological sort with diamond-dependency deduplication. Booking uses an unbounded coin-change dynamic program to seat a group exactly with the fewest bundles.",
+      "The Express + Prisma API stores data in PostgreSQL with check constraints and case-insensitive unique indexes. Prerequisite updates run in Serializable transactions with exponential-backoff retry on serialization conflicts. The Next.js frontend uses Redux Toolkit with optimistic updates and rollback.",
+    ],
+    features: [
+      "Prerequisite cycle detection before any write (409 CIRCULAR_DEPENDENCY)",
+      "Topological rewatch order with watched count and remaining runtime",
+      "Watch-party bundle optimization using dynamic programming",
+      "Exact-seating quotes with deterministic tie-breaking",
+      "Serializable transactions with automatic retry on conflicts",
+      "Database check constraints and case-insensitive unique indexes",
+      "Optimistic UI with automatic rollback via Redux Toolkit",
+      "One-command Docker Compose setup and Vitest + Supertest tests",
+    ],
+    frontendTech: [
+      "Next.js 14 (App Router)",
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Redux Toolkit",
+    ],
+    backendTech: [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "PostgreSQL 16",
+      "Prisma 6",
+      "Zod",
+      "Vitest",
+      "Supertest",
+      "Docker Compose",
+    ],
+    buildSteps: [
+      {
+        title: "Design the relational schema",
+        description:
+          "Model movies, prerequisites, cinemas, and bundles in Prisma with a composite primary key, a self-dependency check constraint, reverse-lookup indexes, and LOWER() unique indexes.",
+      },
+      {
+        title: "Write the graph engine",
+        description:
+          "Implement hasCycle with a 3-color DFS and computeRewatchOrder with a post-order DFS in pure TypeScript, deduplicating diamond dependencies with a visited set.",
+      },
+      {
+        title: "Write the bundle optimizer",
+        description:
+          "Implement the unbounded coin-change DP with a choice array for backtracking and ascending-size tie-breaking, returning the breakdown largest bundle first.",
+      },
+      {
+        title: "Build a safe REST API",
+        description:
+          "Validate inputs with Zod (accepting camelCase and snake_case), return a consistent error format, and run prerequisite changes in Serializable transactions with retry on P2034.",
+      },
+      {
+        title: "Create the Next.js interface",
+        description:
+          "Build the movie checklist, rewatch order view, and booking quote UI with Redux Toolkit optimistic updates, and proxy /api/* to the backend through rewrites.",
+      },
+      {
+        title: "Test and containerize",
+        description:
+          "Cover the rewatch and booking scenarios with Vitest + Supertest against an isolated test database, package everything with Docker Compose, and deploy the frontend to Vercel.",
+      },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Zod",
+      "Docker",
+    ],
+    githubLink: "https://github.com/bashar35790/blinto-job-assessment",
+    demoLink: "https://blinto-job-assessment.vercel.app/",
+    clientLink:
+      "https://github.com/bashar35790/blinto-job-assessment/tree/main/frontend",
+    serverLink:
+      "https://github.com/bashar35790/blinto-job-assessment/tree/main/backend",
+    liveLink: "https://blinto-job-assessment.vercel.app/",
+    image: "/projects/doomsday-ready.png",
+    category: "Full Stack",
+  },
+  {
+    title: "Task-Flow - Task Management App",
+    slug: "task-flow",
+    description:
+      "A single-user task manager with full CRUD, status filtering, priority sorting, search, and overdue highlighting, built on a Next.js frontend and an Express + Prisma API with PostgreSQL.",
+    overview: [
+      "Task-Flow lets a user create, edit, complete, and delete personal tasks from a responsive dashboard. The API is the single source of truth: every mutation is validated again on the server, persisted in PostgreSQL, and returned in one consistent JSON envelope.",
+      "The frontend is a Next.js App Router client with optimistic status toggling that rolls back on failure, loading skeletons, an animated empty state, and accessible modals with focus trapping, Escape to close, and focus restoration.",
+      "The backend is an Express 5 + TypeScript REST API using Prisma on Neon PostgreSQL, with Zod validation, centralized error mapping, and 21 integration tests running against a real isolated test schema.",
+    ],
+    features: [
+      "Create, edit, toggle, and delete tasks with a confirmation dialog",
+      "Status filter (All / Pending / Completed) with live counts",
+      "Sort by priority, due date, or creation date, plus quick search",
+      "Calendar-based overdue highlighting with a badge",
+      "Optimistic UI with rollback on failure",
+      "Validation on both client and server with a consistent error envelope",
+      "Accessible dialogs, keyboard support, and layouts down to 375px",
+      "21 automated integration tests against a real PostgreSQL schema",
+    ],
+    frontendTech: [
+      "Next.js 15 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "lucide-react",
+    ],
+    backendTech: [
+      "Node.js",
+      "Express 5",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL (Neon)",
+      "Zod",
+      "Vitest",
+      "Supertest",
+    ],
+    buildSteps: [
+      {
+        title: "Model tasks in Prisma",
+        description:
+          "Define the Task model with status and priority enums, a nullable due date, and indexes on status, creation date, and priority, then commit the generated migration and a seed script.",
+      },
+      {
+        title: "Build the layered API",
+        description:
+          "Create routes, validation middleware, controllers, and services with Zod schemas, UUID path checks, and one response envelope for success and error cases.",
+      },
+      {
+        title: "Add filtering, sorting, and search",
+        description:
+          "Support status, sort, order, and search query parameters, using a deterministic in-memory rank for priority since enum ordering follows declaration order.",
+      },
+      {
+        title: "Build the dashboard",
+        description:
+          "Use a typed fetch client with an ApiError class, optimistic toggles with rollback, toasts, loading skeletons, and accessible create, edit, and delete modals.",
+      },
+      {
+        title: "Handle dates safely",
+        description:
+          "Store date-only values at UTC midnight and compare UTC calendar dates so overdue highlighting is consistent across timezones.",
+      },
+      {
+        title: "Test and deploy",
+        description:
+          "Run 21 Vitest + Supertest integration tests against an isolated schema, pass lint, typecheck, and build, and deploy the frontend to Vercel pointing NEXT_PUBLIC_API_URL at the hosted API.",
+      },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Zod",
+    ],
+    githubLink: "https://github.com/bashar35790/Task-Follow",
+    demoLink: "https://task-follow-mu.vercel.app/",
+    clientLink: "https://github.com/bashar35790/Task-Follow/tree/main/frontend",
+    serverLink: "https://github.com/bashar35790/Task-Follow/tree/main/backend",
+    liveLink: "https://task-follow-mu.vercel.app/",
+    image: "/projects/task-flow.png",
+    category: "Full Stack",
+  },
+  {
     title: "MiniCommerce - Modern E-Commerce Website",
     slug: "mini-commerce",
     description:
@@ -1085,6 +1507,7 @@ export const projects: Project[] = [
     image: "/projects/nature.png",
     category: "Frontend",
   },
+
   {
     title: "KeenKeeper - Smart Friendship Management Platform",
     slug: "keenkeeper",
