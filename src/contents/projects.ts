@@ -192,6 +192,179 @@ export const projects: Project[] = [
     category: "Full Stack",
   },
   {
+    title: "CareerPilot AI - Resume & Job Matching Platform",
+    slug: "careerpilot-ai",
+    description:
+      "An AI-powered career development platform that scores a resume against real job postings, uncovers missing skills, rewrites weak bullet points, and generates a phased learning roadmap to close the gaps.",
+    overview: [
+      "Early-career developers rarely learn why an application was rejected. CareerPilot AI makes that transparent: users add a resume and a target job posting, run a gap analysis, and get an explainable match score with color-coded skill badges for matched, missing required, and missing preferred skills.",
+      "The flagship feature is a hybrid Resume-Job Matching engine. A deterministic taxonomy-matching layer grounds hard-skill scoring, while Google Gemini adds semantic reasoning, summaries, and Google-XYZ style bullet rewrites. Both results are reconciled before anything is saved.",
+      "The frontend is a Next.js 16 App Router app with Recharts analytics. The backend is an Express + TypeScript API on PostgreSQL through Prisma, using HTTP-only cookie sessions with refresh-token rotation and multi-tenant ownership isolation on every query.",
+    ],
+    features: [
+      "Hybrid resume-to-job gap analysis (Skills 55% / Experience 35% / Completeness 10%)",
+      "Color-coded skill badges: matched, missing required, missing preferred",
+      "AI summary and bullet-point rewrites for weak resume lines",
+      "AI-generated phased career roadmaps with toggleable tasks and live progress",
+      "Resume and job posting CRUD with validation and a primary resume concept",
+      "HttpOnly cookie auth with JWT access tokens and refresh-token rotation",
+      "One-click demo login and paginated analysis history",
+      "Measured evaluation harness for skill extraction precision and recall",
+    ],
+    frontendTech: [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Recharts",
+      "Motion",
+    ],
+    backendTech: [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Zod",
+      "JWT + refresh-token rotation",
+      "bcrypt",
+      "Google Gemini (gemini-2.5-flash)",
+      "Vitest",
+      "Supertest",
+      "Docker Compose",
+    ],
+    buildSteps: [
+      {
+        title: "Plan and model the domain",
+        description:
+          "Write the project plan, requirements, and architecture docs first, then model users, resumes, job postings, analyses, skills, and roadmaps in Prisma with migrations and a seed script containing a demo user.",
+      },
+      {
+        title: "Build the layered Express API",
+        description:
+          "Structure the backend as routes, controllers, services, and Zod schemas, with centralized error handling and ownership filters so every query is scoped to the authenticated user.",
+      },
+      {
+        title: "Implement secure cookie auth",
+        description:
+          "Use HttpOnly SameSite cookies with short-lived JWT access tokens and rotating refresh tokens (bcrypt passwords, SHA-256 hashed tokens), plus silent refresh and a one-click demo login.",
+      },
+      {
+        title: "Create the hybrid matching engine",
+        description:
+          "Match skills deterministically against a canonical taxonomy of 73 technologies, then combine that with Gemini's schema-enforced JSON output (low temperature, model fallback) and reconcile both before saving.",
+      },
+      {
+        title: "Generate roadmaps and the dashboard",
+        description:
+          "Turn identified skill gaps into phased roadmaps with toggleable tasks that recalculate progress live, and surface everything in a Next.js dashboard with Recharts visualizations.",
+      },
+      {
+        title: "Test, evaluate, and deploy",
+        description:
+          "Cover auth, tenant isolation, CRUD, the end-to-end journey, and the matching algorithm with Vitest + Supertest, run the evaluation harness on 10 annotated benchmark pairs, and deploy the frontend to Netlify.",
+      },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Google Gemini AI",
+      "JWT",
+      "Recharts",
+      "Docker",
+    ],
+    githubLink: "https://github.com/bashar35790/CareerPilot-AI",
+    demoLink: "https://careerpilot-ai-abulbashar.netlify.app/",
+    clientLink:
+      "https://github.com/bashar35790/CareerPilot-AI/tree/main/frontend",
+    serverLink:
+      "https://github.com/bashar35790/CareerPilot-AI/tree/main/backend",
+    liveLink: "https://careerpilot-ai-abulbashar.netlify.app/",
+    image: "/projects/careerpilot-ai.png",
+    category: "Full Stack",
+  },
+  {
+    title: "Second Take - Editorial Film Review Platform",
+    slug: "second-take",
+    description:
+      "An editorial film-review web app with an Editor's Pick showcase, a filterable film directory, and multi-category ratings, with all pages and content managed through an embedded Sanity CMS.",
+    overview: [
+      "Second Take is an editorial film-review application. It presents a curated Editor's Pick, a filterable and sortable Discover films directory, and dedicated film pages with Story, Performances, and Visuals ratings, aggregate scoring, and spoiler controls.",
+      "Every page composition and all film and review content live in Sanity v3 as structured schemas and reusable page-builder blocks, so non-technical editors can swap featured films, change copy, and add reviews without touching code.",
+      "Built with Next.js 16 and React Server Components, the site reads CMS content with cache tags in production and revalidates on demand through a verified Sanity webhook. Sanity Studio is embedded at /studio.",
+    ],
+    features: [
+      "Editor's Pick hero and a Discover films directory",
+      "Filter by genre and year, sort options synced to URL search params",
+      "Multi-category ratings (Story, Performances, Visuals) with aggregate scores",
+      "Interactive spoiler toggle on reviews",
+      "Block-based page builder controlled from the CMS",
+      "Embedded Sanity Studio at /studio",
+      "On-demand cache revalidation through a secured webhook",
+      "Idempotent seed script covering every UI state, plus Vitest tests",
+    ],
+    frontendTech: [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Sanity v3",
+      "next-sanity",
+      "Zod",
+      "Vitest",
+      "React Testing Library",
+    ],
+    buildSteps: [
+      {
+        title: "Scaffold the app and design tokens",
+        description:
+          "Create a Next.js 16 project with strict TypeScript and Tailwind CSS v4, then set up CSS design tokens and an editorial type pairing with Instrument Serif and Geist.",
+      },
+      {
+        title: "Model the content in Sanity",
+        description:
+          "Define siteSettings, page, film, review, and genre documents, plus reusable featuredFilmBlock and filmDiscoveryBlock page blocks, and embed Studio at /studio.",
+      },
+      {
+        title: "Render pages from CMS blocks",
+        description:
+          "Build a PageBuilder component that switches on each block's _type, so editors control the order and presence of sections instead of hardcoded JSX.",
+      },
+      {
+        title: "Build discovery and film pages",
+        description:
+          "Add genre, year, and sort filters synced to the URL, film detail pages with reviews and a spoiler toggle, loading skeletons, error boundaries, and a custom 404.",
+      },
+      {
+        title: "Add caching and revalidation",
+        description:
+          "Use cache tags for production reads and a secret-verified /api/revalidate webhook so published edits show up on the live site immediately.",
+      },
+      {
+        title: "Test and deploy",
+        description:
+          "Write unit and component tests with Vitest and React Testing Library, seed sample data, and deploy to Vercel with Sanity Cloud.",
+      },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Sanity CMS",
+      "Zod",
+    ],
+    githubLink: "https://github.com/bashar35790/Second-Take",
+    demoLink: "https://second-take-kohl.vercel.app/",
+    image: "/projects/second-take.png",
+    category: "Frontend",
+  },
+  {
     title: "Weather App",
     slug: "weather-app",
     description:
