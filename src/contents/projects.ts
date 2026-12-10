@@ -284,7 +284,7 @@ export const projects: Project[] = [
       "https://github.com/bashar35790/CareerPilot-AI/tree/main/frontend",
     serverLink:
       "https://github.com/bashar35790/CareerPilot-AI/tree/main/backend",
-    liveLink: "https://careerpilot-ai-abulbashar.netlify.app/",
+    liveLink: "https://careerpilot-ai-frontend-six.vercel.app",
     image: "/projects/careerpilot-ai.png",
     category: "Full Stack",
   },

@@ -11,8 +11,8 @@ export const siteConfig = {
   resumeUrl: "/web-developer.pdf",
   social: {
     github: "https://github.com/bashar35790",
-    linkedin: "https://www.linkedin.com/in/bashar35790/",
-    facebook: "https://www.facebook.com/bashar35790/",
+    linkedin: "https://www.linkedin.com/in/abul-bashar-web-developer/",
+    facebook: "https://www.facebook.com/abulBasharWebDeveloper",
   },
   navItems: [
     { href: "/", label: "Home", sectionId: "home" },
